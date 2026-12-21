@@ -9,3 +9,4 @@
 - [network](./wiki/network.md)
 - [python](./wiki/python.md)
 - [shell scripting](./wiki/shell%20scripting.md)
+- [linux](./wiki/linux.md)
