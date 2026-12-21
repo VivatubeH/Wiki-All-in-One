@@ -20,13 +20,13 @@
 - 문장(statement) : 실행 가능한 코드의 최소 단위
 
 - 프로그램(program) : 문장들이 모인 것
-```
+```python
 print("Python Programming") # statement
 10 + 20 # statement
 ```
 
 - 표현식(expression) : 어떤 특정 값을 만들어내는 간단한 코드
-```
+```python
 273
 10 + 20 + 30 * 10
 "Python Programming"
@@ -37,7 +37,7 @@ print("Python Programming") # statement
 ![alt text](image-11.png)
 
 - 파이썬에서 키워드 체크하는 법
-```
+```python
 import keyword
 print(keyword.kwlist)
 ```
@@ -55,19 +55,19 @@ print(keyword.kwlist)
 
 - 주석(comment) : 프로그램의 진행에는 영향을 주지 않는 코드, 프로그램을 설명하기 위해서 사용한다. 
   - 사용 시: `#`을 주석 처리하고자 하는 부분의 앞에 붙인다.
-```
+```python
 print("Hello! Python Programming...") # 문자열을 출력합니다.
 ```
 
 - 연산자 : 값과 값 사이에 무언가 기능을 적용할 때 사용하는 것 ( 스스로 값이 될 수는 없음 ) `+`, `-` 등...
 
-```
+```python
 1 + 1
 10 - 10
 ```
 
 - 리터럴(literal) : 숫자든 문자든 **특정한 값 그자체**를 의미함
-```
+```python
 1
 10
 "Hello"
@@ -76,7 +76,7 @@ print("Hello! Python Programming...") # 문자열을 출력합니다.
 ## 파이썬의 기본 출력 함수 print()
 - `print(출력1, 출력2, ...)` : 괄호 안에 출력하고 싶은 것들을 나열함.
 
-```
+```python
 print(52) # 하나만 출력 가능
 
 print(52, 273, "Hello") # 여러 개 출력 시 default로 사이 공백 추가
@@ -85,12 +85,9 @@ print(52, 273, "Hello") # 여러 개 출력 시 default로 사이 공백 추가
 print("안녕하세요", "저의", "이름은", "윤인성입니다!")
 >>> 안녕하세요 저의 이름은 윤인성입니다!
 
-print() # 아무것도 입력 안하고 print 사용 시 줄바꿈만 
-# 빈 줄 출력
->>>
-```
+print() # 아무것도 입력 안하고 print 사용 시 줄바꿈만
 
-```
+```python
 # 하나만 출력합니다.
 print("# 하나만 출력합니다.")
 print("Hello Python Programming...!")
