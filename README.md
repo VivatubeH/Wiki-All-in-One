@@ -10,3 +10,4 @@
 - [python](./wiki/python.md)
 - [shell scripting](./wiki/shell%20scripting.md)
 - [linux](./wiki/linux.md)
+- [virtualization](./wiki/virtualization.md)
