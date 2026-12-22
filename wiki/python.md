@@ -292,3 +292,246 @@ print(len("안녕하세요")) #5
 
 - 참고: 함수가 위처럼 여러 번 중첩되어 있으면 괄호 안쪽부터 먼저 실행
 
+## 파이썬의 숫자 2종류
+- 정수 : integer (소수점이 없는 수)
+- 부동 소수점 : 소수점의 위치를 바꾸어도 같은 숫자, 즉 실수를 의미하는 또 다른 용어(float)
+  
+```python
+print(type(0)) # <class 'int'>
+print(type(0.0)) # <class 'float'>
+```
+
+- 같은 크기여도 소수점이 있냐 없냐에 따라, int / float 자료형이 갈린다.
+
+## 파이썬 기본 사칙 연산자
+
+```python
+print("5 + 7 = ", 5 + 7) # 덧셈 '+'
+print("5 - 7 = ", 5 - 7) # 뺄셈 '-'
+print("5 * 7 = ", 5 * 7) # 곱셈 '*'
+print("5 / 7 = ", 5 / 7) # 나눗셈 '/'
+print("3 // 2 = ", 3 // 2) # 몫 연산 '//'
+print("5 % 2 = ", 5 % 2) # 나머지 연산 '%'
+print("2 ** 4 = ", 2 ** 4) # 제곱 연산 '**'
+```
+
+- 파이썬에서 `/`는 기본적으로 float 나눗셈, `//`는 정수 몫연산임에 주의하자.
+
+## 파이썬의 연산자 우선순위
+
+```python
+print(2 + 2 - 2 * 2 / 2 * 2) # 0.0
+print(2 - 2 + 2 / 2 * 2 + 2) # 4.0
+```
+
+- `곱셈`, `나눗셈`이 `덧셈`, `뺄셈`보다 우선한다.
+- 같은 우선순위일 때는 왼쪽에서 오른쪽 순으로 계산한다.
+
+```python
+print((5 + 3) * 2)
+print(5 + (3 * 2))
+```
+
+- 먼저 연산하고 싶으면 괄호로 감싸주면 된다. 
+- 단, 연산자 우선순위의 명확성을 위해서라도 확실한 경우에도 괄호로 감싸주는 것이 좋음.
+
+## TypeError 예외
+- 연산이 지원되지 않는 자료형끼리 연산할 때 발생하는 예외 (예: str + int. int + float는 가능)
+- 변수를 사용할 시 내부 자료형에 유의해야 한다.
+
+```python
+string = "문자열"
+number = 273
+string + number # 서로 다른 타입 연산시 예외 발생
+```
+
+![alt text](image-38.png)
+
+## 문자열 연산자의 우선순위
+- 숫자 연산과 마찬가지로 *가 +보다 우선하고, 괄호로 우선순위를 높일 수 있음.
+
+```python
+print("안녕" + "하세요" * 3)
+print(("안녕" + "하세요") * 3)
+print("안녕" + ("하세요" * 3))
+```
+
+![alt text](image-39.png)
+
+## 파이썬의 변수
+- 변수 : 값을 저장할 때 사용하는 식별자, 기본적으로 모든 자료형을 저장 가능하다.
+- 다른 프로그래밍 언어와는 다르게, **변수에 자료형을 미리 지정하지 않는다.**
+
+![alt text](image-40.png)
+
+```python
+변수 = 값
+```
+- 변수 선언 : 변수를 생성하는 것.
+- 변수에 값 할당 : 변수에 값을 넣는 것.
+- 변수를 참조하다 : 변수에 있는 값을 쓰는 것. 즉, 참조를 사용이라고 받아들이면 직관적
+
+```python
+pi = 3.14159265 # 변수 선언 및 값 할당
+
+# 변수 참조 후 계산
+print(pi - 2) 
+print(pi * 2) 
+print(pi % 2)
+print(pi * pi)
+
+# 이 때도, 다른 타입과 연산 시 TypeError 발생
+print(pi + "안녕하세요") 
+```
+
+```python
+# 변수 선언과 할당
+pi = 3.14159265
+r = 10
+
+# 변수 참조
+print("원주율 =", pi) # print는 인자 사이에 default로 공백 추가함에 주의
+print("반지름 =", r)
+print("원의 둘레 =", 2 * pi * r) # 원의 둘레
+print("원의 넓이 =", pi * r * r) # 원의 넓이
+```
+
+## 파이썬의 복합 대입 연산자
+- 복합 대입 연산자 : 기본 연산자와 `=` 연산자를 함께 조합해서 만든 연산자 (기본 연산자의 결과를 대입)
+
+```python
+number = 100
+
+number += 10 # 10을 더한 후 대입
+print(number) # 110
+
+number -= 10 # 10을 뺀 후 대입
+print(number) # 100
+
+number *= 2 # 2를 곱한 후 대입
+print(number) # 200
+
+number /= 2 # 2로 나눈 후 대입
+print(number) # 100.0
+
+number %= 2 # 2로 나머지 연산 후 대입
+print(number) # 0.0 ( 짝수 )
+
+number = 2
+number **= 5 # 5제곱 후 대입
+print(number) # 32
+```
+
+- `+=`, `-=`, `*=`, `/=`, `%=`, `**=` 핵심은 연산 후 대입
+
+```python
+string = "안녕하세요"
+string += "!" # 문자열 결합 연산 후 대입
+print(string) # 안녕하세요!
+string += "!" 
+print(string) # 안녕하세요!!
+
+word = "좋아요"
+word *= 3 # 문자열 * 3 연산 후 대입
+print(word) # 좋아요좋아요좋아요
+```
+
+- 문자열도 마찬가지로 `+`, `*` 기존 연산에 복합대입 적용이 가능하다.
+
+## 파이썬 명령 프롬프트에서 사용자로부터 입력받기 : input()
+- `input()` : 명령 프롬프트에서 사용자로부터 데이터를 입력받을 때 사용하는 함수
+  - `input(프롬프트 문자열)` : 프롬프트 문자열 - 사용자에게 보여줄 요구 안내 내용
+
+```python
+string = input("인사말을 입력하세요> ") 
+print(string) # 리턴값(함수의 결과로 나오는 값) : 입력받은 문자열
+```
+![alt text](image-41.png)
+- 참고 : 프로그램이 실행 도중 위처럼 잠시 멈추는 것을 블록(block)이라고 함. (입력 대기중)
+
+```python
+number = input("숫자를 입력하세요> ")
+print(number)
+print(type(number)) # input()은 사용자가 무엇을 입력하든 결과는 문자열로 고정
+```
+
+- `input()` 함수는 사용자가 무엇을 입력하든 결과는 항상 문자열 자료형
+
+![alt text](image-42.png)
+
+## 문자열을 숫자로 변환
+- 캐스트(cast) : 자료형을 변환하는 것
+- 정수로 바꿀 때는 `int()`, 실수로 바꿀 때는 `float()`를 쓴다.
+
+```python
+string_a = input("입력A> ")
+int_a = int(string_a)
+
+string_b = input("입력B> ")
+int_b = int(string_b)
+
+print("문자열 자료:", string_a + string_b) # string 타입끼리 문자열 결합
+print("숫자 자료:", int_a + int_b) # int로 변환 이후라 숫자 연산
+```
+
+```python
+output_a = int("52")
+output_b = float("52.273")
+
+print(type(output_a), output_a) # int형
+print(type(output_b), output_b) # float형
+
+# output_c = int("52.0") # ValueError, 소수점이 있으면 정수로 파싱 불가
+output_d = float("52") # 그러나, 정수 문자열도 실수로 파싱 가능하기 52.0으로 변환이 됨.
+```
+
+- 소수점이 있으면 정수로 변환이 불가능함에 유의해야 한다.
+
+```python
+input_a = float(input("첫 번째 숫자> "))
+input_b = float(input("두 번째 숫자> "))
+
+print("덧셈 결과:", input_a + input_b)
+print("뺄셈 결과:", input_a - input_b)
+print("곱셈 결과:", input_a * input_b)
+print("나눗셈 결과:", input_a / input_b)
+```
+
+- float() 함수를 사용해서 연산 결과는 기본적으로 소수점을 포함한 형태가 된다.
+
+## ValueError 예외
+- ValueError 예외 : `변환할 수 없는 것`을 변환하려고 할 때 발생하는 예외
+  - 1. 숫자가 아닌 것을 숫자로 변환하려고 할 때
+  - 2. 소수점이 있는 숫자 형식 문자열을 int() 함수로 변환하려 할 때
+
+```python
+# 숫자가 아닌 것을 숫자로 변환하려고 할 때
+int("안녕하세요")
+float("안녕하세요")
+```
+
+![alt text](image-43.png)
+
+```python
+int("52.273") # 소수점이 있는 숫자 형식 문자열을 int()로 변환하려 할 때
+```
+
+![alt text](image-44.png)
+
+## 다른 자료형을 문자열로 바꾸기 : `str(다른자료형)`
+- `str(다른자료형)` : 다른 자료형이 str, 즉 문자열로 변환된다.
+
+```python
+output_a = str(52)
+output_b = str(52.273)
+output_c = str(True)
+output_d = str(False)
+
+print(type(output_a), output_a)
+print(type(output_b), output_b)
+print(type(output_c), output_c)
+print(type(output_d), output_d)
+```
+
+![alt text](image-45.png)
+
