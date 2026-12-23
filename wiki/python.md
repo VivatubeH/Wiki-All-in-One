@@ -535,3 +535,167 @@ print(type(output_d), output_d)
 
 ![alt text](image-45.png)
 
+## format() : 모든 타입을 문자열로 변환해서 끼워넣는 함수
+- `format()` : 중괄호의 개수만큼 숫자를 문자열로 만듬
+
+```python
+string_a = "{}".format(10) # 1개의 숫자를 문자열로 변환
+print(string_a, type(string_a)) # 10 <class 'str'>
+
+string_b = "{}{}".format(10, 20) # 2개의 숫자를 문자열로 변환
+print(string_b, type(string_b)) # 단, 결과는 합쳐진 문자열 1개가 
+
+string_c = "{}{}{}{}{}".format(101, 202, 101.11, 202.123, 333.1312) # 5개의 숫자를 문자열로 변환
+print(string_c, type(string_c)) # 단, 결과는 합쳐진 문자열 1개
+```
+
+```python
+# format() 함수로 숫자를 문자열로 변환
+format_a = "{}만 원".format(5000)
+format_b = "파이썬 열공하여 첫 연봉 {}만원 만들기".format(5000)
+format_c = "{} {} {}".format(3000, 4000, 5000)
+format_d = "{} {} {}".format(1, "문자열", True)
+
+# 출력하기
+print(format_a)
+print(format_b)
+print(format_c)
+print(format_d)
+```
+
+```python
+string_a = "{}{}".format(1, 2, 3, 4, 5) # 매개변수가 {}보다 많으면 그냥 버려짐. 오류 x
+print(string_a)
+
+string_b = "{}{}{}".format(1, 2) # {}가 매개변수보다 많으면 IndexError 예외가 발생함
+```
+![alt text](image-46.png)
+
+## format으로 출력 형식 지정 - 정수
+
+```python
+# 정수
+output_a = "{:d}".format(52)
+
+# 특정 칸에 출력하기
+output_b = "{:5d}".format(52) # 5칸
+output_c = "{:10d}".format(52) # 10칸
+
+# 빈칸을 0으로 채우기
+output_d = "{:05d}".format(52) # 양수
+output_e = "{:05d}".format(-52) # 음수
+print("# 기본")
+print(output_a)
+print("# 특정 칸에 출력하기")
+print(output_b)
+print(output_c)
+print("# 빈 칸을 0으로 채우기")
+print(output_d)
+print(output_e)
+```
+
+- `{:d}` : 출력 타입을 정수로 지정, 정수만 매개변수로 올 수 있음
+- `{:5d}, {:10d}` : 뒤에서부터 칸 수 지정. 
+- `{:05d}, {:-05d}` : 뒤에서부터 칸 수 지정 + 앞은 0으로 채움
+![alt text](image-47.png)
+
+```python
+# 기호와 함께 출력
+output_f = "{:+d}".format(52) # 양수 
+output_g = "{:+d}".format(-52) # 음수 ( +를 붙이면 부호를 항상 명시한다. )
+output_h = "{: d}".format(52) # 양수 : 기호 부분 공백
+output_i = "{: d}".format(-52) # 음수 : -를 유지
+
+print("# 기호와 함께 출력하기")
+print(output_f) # +52
+print(output_g) # -52
+print(output_h) #  52
+print(output_i) # -52
+```
+
+- `{:+d}` : 부호를 항상 명시
+- `{: d}` : 줄 맞춤용 특수 포맷
+
+```python
+# 조합하기
+output_h = "{:+5d}".format(52) # 5칸 오른쪽 정렬 + 부호 표시
+output_i = "{:+5d}".format(-52) # 5칸 오른쪽 정렬 + 부호 표시
+output_j = "{:=+5d}".format(52) # = 활용 기호 공백 조합, 부호는 맨 앞 고정, 빈 칸은 공백
+output_k = "{:=+5d}".format(-52) # = 활용 기호 공백 조합, 부호는 맨 앞 고정, 빈 칸은 공백
+output_l = "{:+05d}".format(52) # 부호는 맨 앞 고정, 빈 칸은 0으로 채움
+output_m = "{:+05d}".format(-52) # 부호는 맨 앞 고정, 빜 칸은 0으로 채움
+
+print("# 조합하기")
+print(output_h)
+print(output_i)
+print(output_j)
+print(output_k)
+print(output_l)
+print(output_m)
+```
+
+![alt text](image-48.png)
+
+## format으로 출력 형식 지정 - 부동 소수점
+
+```python
+output_a = "{:f}".format(52.273)
+output_b = "{:15f}".format(52.273) # 15칸 만들기
+output_c = "{:+15f}".format(52.273) # 15칸에 부호 추가
+output_d = "{:+015f}".format(52.273) # 15칸에 부호 추가하고 0으로 채우기
+
+print(output_a)
+print(output_b)
+print(output_c)
+print(output_d)
+```
+
+- 출력 형태 지정
+
+![alt text](image-49.png)
+
+```python
+output_a = "{:15.3f}".format(52.273) # 소수점 아래 셋째자리로 반올림 
+output_b = "{:15.2f}".format(52.273) # 소수점 아래 둘째자리로 반올림
+output_c = "{:15.1f}".format(52.273) # 소수점 아래 첫째자리로 반올림
+
+print(output_a)
+print(output_b)
+print(output_c)
+```
+
+- 소수 몇 번째 자리까지 표시할 지 지정 ( 부동 소수점 )
+  - 기본적으로 내부에서 자동 반올림
+
+```python
+output_a = 52.0
+output_b = "{:g}".format(output_a) # {:g} - 의미없는 0을 소수점 제거 후 출력
+print(output_a)
+print(output_b)
+```
+
+- `{:g}` : 소수점 중 의미없는 0을 제거 후 출력
+
+## 대소문자 바꾸기 - upper(), lower()
+- upper() : 문자열의 알파벳을 대문자로
+- lower() : 문자열의 알파벳을 소문자로
+  - 단, **원본 변경이 아님**, 비파괴적 함수
+
+```python
+a = "Hello Python Programming...!"
+b = "1234abdEFG32" # 숫자가 포함된 문자열 
+
+print(a.upper()) # 대문자로 출력
+print(a.lower()) # 소문자로 출력
+
+# 숫자가 포함된 문자열
+print(b.upper()) # 알파벳만 변환
+print(b.lower()) # 알파벳만 변환
+
+# 원본 확인
+print(a) # 비파괴적 함수라 원본은 유지됨
+print(b) # 비파괴적 함수라 원본은 유지됨
+```
+
+- 숫자가 포함되어 있어도 정상작동한다. (알파벳만 변환)
+- 비파괴적 함수로 원본은 유지된다.
