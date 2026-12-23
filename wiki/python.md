@@ -699,3 +699,114 @@ print(b) # 비파괴적 함수라 원본은 유지됨
 
 - 숫자가 포함되어 있어도 정상작동한다. (알파벳만 변환)
 - 비파괴적 함수로 원본은 유지된다.
+
+## 문자열 공백 제거하기 : strip()
+- 기본적으로 띄어쓰기, 탭, 줄바꿈등도 포함해서 제거함
+- `strip()` : 문자열 양옆의 공백을 제거한다.
+- `lstrip()` : 문자열 왼쪽의 공백을 제거한다.
+- `rstrip()` : 문자열 오른쪽의 공백을 제거한다.
+
+```python
+input_a = """
+    안녕하세요
+문자열의 함수를 알아봅니다
+"""
+
+print(input_a) # 앞에 의도하지 않은 공백이 포함됨
+print(input_a.strip()) # 앞뒤 whitespace 모두 제거(띄어쓰기, 줄바꿈, 탭 등)
+```
+
+![alt text](image-50.png)
+
+## 문자열의 구성 파악하기 : isOO()
+- `isalnum()` : 알파벳 또는 숫자로만 이루어져 있는지 확인
+- `isalpha()` : 알파벳으로만 이루어져 있는지 확인
+- `isidentifier()` : 식별자로 사용가능한지 확인
+- `isdecimal()` : 정수형태인지 확인
+- `isdigit()` : 숫자로 인식될 수 있는지 확인
+- `isspace()` : 공백으로만 구성되어 있는지 확인
+- `islower()` : 소문자로만 구성되어 있는지 확인
+- `isupper()` : 대문자로만 구성되어 있는지 확인
+
+```python
+string_a = "sdjfklsdkfj121213"
+print(string_a.isalnum()) # 알파벳과 숫자로만 구성 True
+print("232adasf-".isalnum()) # False
+
+string_b = "sdjflkskdjasFSDFaDAS"
+print(string_b.isalpha()) # 알파벳으로만 구성되어 있음 True
+print("adasd23".isalpha()) # False
+
+string_c = "simon_D" 
+print(string_c.isidentifier()) # 식별자로 사용 가능한 True
+print("3simon".isidentifier()) # 숫자로 시작 False
+print("simon-D".isidentifier()) # 하이픈 사용 불가 False
+
+string_d = "109"
+print(string_d.isdecimal()) # 정수 형태이니 True
+print("109.12".isdecimal()) # 정수 형태가 아님 False
+
+string_e = "102.32"
+print(string_e.isdigit()) # 함정: 글자 하나하나가 숫자여야 True, 따라서 False
+print("102.3d".isdigit()) # 숫자로만 이루어지지 않음 False 
+
+string_f = "\n \t"
+print(string_f.isspace()) # 공백(화이트 스페이스 포함)으로만 이루어짐 True
+print(" d ".isspace()) # 공백이 아닌 문자 포함이니 False
+
+string_g = "adjksjkfe" 
+print(string_g.islower()) # 소문자로만 구성되어 있으니 True
+print("sdfjksdD".islower()) # 소문자가 아닌 문자가 포함되어 있으니 False
+
+string_h = "SDFDF" 
+print(string_h.isupper()) # 대문자로만 구성되어 있으니 True
+print("sDFE".isupper()) # 대문자가 아닌 문자가 포함되어 있으니 False
+```
+
+- 외우기보단 이런 게 있다는 것 인지하기
+
+## 문자열에서 특정 문자열 등장 위치 찾기 : find(), rfind()
+- find() : 왼쪽부터 찾아서 처음 등장하는 위치를 찾는다.
+- rfind() : 오른쪽부터 찾아서 처음 등장하는 위치를 찾는다.
+
+```python
+output_a = "안녕안녕하세요".find("안녕") 
+print(output_a) # 0 -> 출력은 해당 문자열의 시작 인덱스 기준
+
+output_b = "안녕안녕하세요".rfind("안녕") 
+print(output_b) # 2 -> 2번째에 등장하는 안녕을 셈. 뒤에서부서 센 결과
+```
+
+## 문자열 내부에 어떤 문자열이 있는지 확인 : `in 연산자`
+- `타겟 in 원본` : 원본에 타겟 문자열이 있는가
+
+```python
+print("안녕" in "안녕하세요") # 있으니 True
+print("잘자" in "안녕하세요") # 없으니 False
+```
+
+## 문자열을 특정 문자열로 자르기 : split()
+- `문자열.split("특정문자열")` : 특정 문자열을 기준으로 잘라서 리스트를 반환한다.
+
+```python
+a = "10 20 30 40 50 60".split(" ") # 공백 기준으로 문자열 자르기
+print(a) # 잘린 결과는 리스트
+```
+
+## f-문자열 : format() 함수의 편의성 기능 ( 파이썬 3.6 버전 도입 )
+- `f'문자열{표현식}문자열'` : 문자열 앞에 `f`를 붙여서 만든다.
+  - 문자열 내부에 표현식을 `{}`를 통해 삽입할 수 있다.
+
+```python
+print("3 + 4 = {}".format(3 + 4)) # format() 함수 사용
+print(f"3 + 4 = {3 + 4}") # f-string 사용
+
+# 여러 줄 문자열에도 f-string을 적용할 수 있다.
+print(f"""
+1 + 2 = {1 + 2}
+3 + 4 = {3 + 4}
+""")
+```
+
+![](image-51.png)
+
